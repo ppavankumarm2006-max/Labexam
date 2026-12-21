@@ -14,7 +14,7 @@ pipeline {
             steps {
                 echo 'Running test.py...'
 
-                bat '"C:\\Users\\Pavan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" test.py'
+                bat 'python first.py'
             }
         }
 
