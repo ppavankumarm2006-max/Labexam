@@ -8,26 +8,28 @@ pipeline {
                 checkout scm
             }
         }
-   stage('Build & Execution and assertion') {
+
+        stage('Build & Execute Script') {
     steps {
-    echo "Running first.py"
-    bat "python first.py"
+        echo 'Running test.py...'
+        bat '"C:\\Users\\Pavan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" test.py'
     }
-   stage('verifying code stability') {
+}
+
+        stage('Code Stability Check') {
             steps {
-                echo 'Verifying the script and pipeline execution...'
-                bat 'echo "Python script executed"'
+                echo 'Verifying pipeline execution...'
+                bat 'echo "Python script executed successfully!"'
             }
         }
     }
 
     post {
         success {
-            echo 'SUCCESS: CI Pipeline builded successfully!'
+            echo 'SUCCESS: CI Pipeline completed successfully!'
         }
         failure {
-            echo 'FAILURE: Pipeline failed congiguration. Check console logs.'
+            echo 'FAILURE: Pipeline failed. Check build logs.'
         }
     }
 }
-        
