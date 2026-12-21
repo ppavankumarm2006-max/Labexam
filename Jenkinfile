@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -10,16 +11,17 @@ pipeline {
         }
 
         stage('Build & Execute Script') {
-    steps {
-        echo 'Running test.py...'
-        bat '"C:\\Users\\Pavan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" test.py'
-    }
-}
+            steps {
+                echo 'Running test.py...'
+
+                bat '"C:\\Users\\Pavan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" test.py'
+            }
+        }
 
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                bat 'echo Python script executed successfully!'
             }
         }
     }
@@ -28,6 +30,7 @@ pipeline {
         success {
             echo 'SUCCESS: CI Pipeline completed successfully!'
         }
+
         failure {
             echo 'FAILURE: Pipeline failed. Check build logs.'
         }
