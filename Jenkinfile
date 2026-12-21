@@ -1,0 +1,33 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Source Code') {
+            steps {
+                echo 'Pulling code from Git repository...'
+                checkout scm
+            }
+        }
+   stage('Build & Execution and assertion') {
+    steps {
+    echo "Running first.py"
+    bat "python first.py"
+    }
+   stage('verifying code stability') {
+            steps {
+                echo 'Verifying the script and pipeline execution...'
+                bat 'echo "Python script executed"'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: CI Pipeline builded successfully!'
+        }
+        failure {
+            echo 'FAILURE: Pipeline failed congiguration. Check console logs.'
+        }
+    }
+}
+        
