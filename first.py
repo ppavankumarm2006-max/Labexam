@@ -1,2 +1,2 @@
 print("hello devops")
-print("winn greatttt")
+print("win greatttt")
